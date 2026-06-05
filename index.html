@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audios</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0e0e0f; --surface: #17171a; --border: #2a2a2f;
+      --accent: #c8f060; --text: #f0ede6; --muted: #6b6b72; --radius: 12px;
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(200,240,96,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 10% 90%, rgba(96,212,240,0.06) 0%, transparent 70%);
+    }
+    header { text-align: center; margin-bottom: 3rem; }
+    header .label { font-size: 0.72rem; letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
+    header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 100%; max-width: 960px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem 1.5rem;
+      position: relative; transition: border-color 0.25s, transform 0.2s; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(200,240,96,0.04) 0%, transparent 60%); pointer-events: none;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-num { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .card-name { font-family: 'DM Serif Display', serif; font-size: 1.45rem; margin-bottom: 1.25rem; }
+    audio { width: 100%; accent-color: var(--accent); border-radius: 6px; }
+    .no-audio { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 1rem 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="label">Sistema de audios</p>
+    <h1>Audios</h1>
+  </header>
+
+  <div class="grid">
+
+    <!-- TARJETA 1: Nicolás Rivera -->
+    <!-- Para agregar el audio, reemplaza la línea que dice "src" con la ruta de tu archivo -->
+    <!-- Ejemplo con archivo local:  src="nicolas_rivera.mp3" -->
+    <!-- Ejemplo con URL:            src="https://ejemplo.com/audio.mp3" -->
+    <div class="card">
+      <p class="card-num">01 —</p>
+      <h2 class="card-name">Nicolás Rivera</h2>
+      <audio controls src="./esme.ogg">
+        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
+      </audio>
+    </div>
+
+    <!-- TARJETA 2: Luis Llanos -->
+    <div class="card">
+      <p class="card-num">02 —</p>
+      <h2 class="card-name">Luis Llanos</h2>
+      <audio controls src="./luis.ogg">
+        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
+      </audio>
+    </div>
+
+    <!-- TARJETA 3: Óscar Arciniegas -->
+    <div class="card">
+      <p class="card-num">03 —</p>
+      <h2 class="card-name">Óscar Arciniegas</h2>
+      <audio controls src="./oscar.ogg">
+        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
+      </audio>
+    </div>
+
+  </div>
+
+</body>
+</html>
