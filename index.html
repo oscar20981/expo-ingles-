@@ -1,85 +1,289 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Audios</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poor Communication in Development Teams</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0e0e0f; --surface: #17171a; --border: #2a2a2f;
-      --accent: #c8f060; --text: #f0ede6; --muted: #6b6b72; --radius: 12px;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'DM Mono', monospace;
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 2rem 1rem;
+
+    :root{
+      --bg:#0e0e0f;
+      --surface:#17171a;
+      --border:#2a2a2f;
+      --accent:#c8f060;
+      --text:#f0ede6;
+      --muted:#6b6b72;
+      --radius:12px;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'DM Mono', monospace;
+      line-height:1.6;
+      min-height:100vh;
+      padding:20px;
+
       background-image:
-        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(200,240,96,0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 35% at 10% 90%, rgba(96,212,240,0.06) 0%, transparent 70%);
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(200,240,96,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 35% at 10% 90%, rgba(96,212,240,0.06) 0%, transparent 70%);
     }
-    header { text-align: center; margin-bottom: 3rem; }
-    header .label { font-size: 0.72rem; letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
-    header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 100%; max-width: 960px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem 1.5rem;
-      position: relative; transition: border-color 0.25s, transform 0.2s; overflow: hidden;
+
+    header{
+      text-align:center;
+      margin-bottom:40px;
+      padding:30px 0;
     }
-    .card::before {
-      content: ''; position: absolute; inset: 0; border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(200,240,96,0.04) 0%, transparent 60%); pointer-events: none;
+
+    .label{
+      color:var(--accent);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:.8rem;
+      margin-bottom:10px;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-num { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem; }
-    .card-name { font-family: 'DM Serif Display', serif; font-size: 1.45rem; margin-bottom: 1.25rem; }
-    audio { width: 100%; accent-color: var(--accent); border-radius: 6px; }
-    .no-audio { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 1rem 0; }
+
+    h1{
+      font-family:'DM Serif Display', serif;
+      font-size:clamp(2rem,5vw,3.5rem);
+    }
+
+    nav{
+      margin-bottom:40px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      padding:10px 15px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      margin-bottom:50px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:25px;
+      font-family:'DM Serif Display', serif;
+      font-size:2rem;
+    }
+
+    .card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:25px;
+      transition:.3s;
+    }
+
+    .card:hover{
+      border-color:var(--accent);
+      transform:translateY(-3px);
+    }
+
+    .card h3{
+      color:var(--accent);
+      margin-bottom:15px;
+    }
+
+    .card p,
+    .card li{
+      color:var(--text);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .audio-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .card-num{
+      color:var(--muted);
+      margin-bottom:10px;
+      font-size:.8rem;
+    }
+
+    .card-name{
+      font-family:'DM Serif Display', serif;
+      margin-bottom:15px;
+    }
+
+    audio{
+      width:100%;
+      accent-color:var(--accent);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid var(--border);
+      margin-top:40px;
+      color:var(--muted);
+    }
+
+    ul{
+      padding-left:20px;
+    }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <header>
-    <p class="label">Sistema de audios</p>
-    <h1>Audios</h1>
+    <p class="label">Responsive Web Design Project</p>
+    <h1>Poor Communication in Development Teams</h1>
   </header>
 
-  <div class="grid">
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="#problem">Problema</a></li>
+      <li><a href="#solutions">Soluciones</a></li>
+      <li><a href="#audios">Audios</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
 
-    <!-- TARJETA 1: Nicolás Rivera -->
-    <!-- Para agregar el audio, reemplaza la línea que dice "src" con la ruta de tu archivo -->
-    <!-- Ejemplo con archivo local:  src="nicolas_rivera.mp3" -->
-    <!-- Ejemplo con URL:            src="https://ejemplo.com/audio.mp3" -->
-    <div class="card">
-      <p class="card-num">01 —</p>
-      <h2 class="card-name">Nicolás Rivera</h2>
-      <audio controls src="./esme.ogg">
-        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
-      </audio>
+  <!-- PROBLEM -->
+  <section id="problem">
+    <h2 class="section-title">Problema</h2>
+
+    <article class="card">
+      <h3>Poor Communication in Development Teams</h3>
+
+      <p>
+        La mala comunicación dentro de los equipos de desarrollo de software
+        puede provocar errores, retrasos en las entregas, conflictos entre
+        integrantes y una disminución en la calidad del producto final.
+      </p>
+
+      <br>
+
+      <p>
+        Cuando los desarrolladores, diseñadores y líderes de proyecto no
+        comparten información de manera efectiva, se generan malentendidos que
+        afectan la productividad y el trabajo colaborativo.
+      </p>
+    </article>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solutions">
+    <h2 class="section-title">Soluciones</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Reuniones Periódicas</h3>
+        <p>
+          Realizar reuniones cortas para compartir avances, dificultades y
+          próximos objetivos.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Herramientas Colaborativas</h3>
+        <p>
+          Utilizar plataformas como Jira, Trello o GitHub para mantener la
+          información centralizada.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Documentación Clara</h3>
+        <p>
+          Mantener documentación actualizada para evitar confusiones durante el
+          desarrollo.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Feedback Constante</h3>
+        <p>
+          Promover una cultura de comunicación abierta y retroalimentación
+          continua.
+        </p>
+      </article>
+
     </div>
+  </section>
 
-    <!-- TARJETA 2: Luis Llanos -->
-    <div class="card">
-      <p class="card-num">02 —</p>
-      <h2 class="card-name">Luis Llanos</h2>
-      <audio controls src="./luis.ogg">
-        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
-      </audio>
+  <!-- AUDIOS -->
+  <section id="audios">
+    <h2 class="section-title">Entrevistas en Audio</h2>
+
+    <div class="audio-grid">
+
+      <article class="card">
+        <p class="card-num">01 —</p>
+        <h3 class="card-name">Nicolás Rivera</h3>
+        <audio controls src="./esme.ogg"></audio>
+      </article>
+
+      <article class="card">
+        <p class="card-num">02 —</p>
+        <h3 class="card-name">Luis Llanos</h3>
+        <audio controls src="./luis.ogg"></audio>
+      </article>
+
+      <article class="card">
+        <p class="card-num">03 —</p>
+        <h3 class="card-name">Óscar Arciniegas</h3>
+        <audio controls src="./oscar.ogg"></audio>
+      </article>
+
     </div>
+  </section>
 
-    <!-- TARJETA 3: Óscar Arciniegas -->
-    <div class="card">
-      <p class="card-num">03 —</p>
-      <h2 class="card-name">Óscar Arciniegas</h2>
-      <audio controls src="./oscar.ogg">
-        <!-- AQUÍ: cambia src="" por src="tu_archivo.mp3" -->
-      </audio>
-    </div>
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contacto</h2>
 
-  </div>
+    <article class="card">
+      <p><strong>Correo:</strong> contacto@gmail.com</p>
+      <p><strong>Teléfono:</strong> +57 300 000 0000</p>
+      <p><strong>Proyecto:</strong> Responsive Web Design - FreeCodeCamp</p>
+    </article>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 - Poor Communication in Development Teams</p>
+    <p>Proyecto desarrollado para Responsive Web Design</p>
+  </footer>
 
 </body>
 </html>
